@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 연봉 실수령액 계산기 · 월급 실수령액표 (국민연금 10% 반영)</title>
+<meta name="description" content="2027년 4대보험 요율(국민연금 10%, 건강보험 7.19%, 장기요양 0.9994%, 고용보험 0.9%)과 근로소득 간이세액표로 연봉·월급 실수령액을 바로 계산합니다. 연봉 2,400만~1억 실수령액표, 부양가족·자녀·비과세 반영, 무료.">
+<link rel="canonical" href="https://kyoobaeklee.github.io/salary-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 연봉 실수령액 계산기">
+<meta property="og:description" content="국민연금 10% 인상 반영. 연봉만 넣으면 2027년 월 실수령액과 공제 내역이 바로 나옵니다.">
+<meta property="og:url" content="https://kyoobaeklee.github.io/salary-calc/">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root { --c:#1f6feb; --bg:#f6f8fa; --warn:#cf222e; --ok:#1a7f37; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:#1f2328; line-height:1.6; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.4rem; margin:8px 0 4px; }
+  h2 { font-size:1.15rem; margin-top:32px; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:12px; padding:16px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input[type=number] { width:100%; font-size:1.1rem; padding:10px; border:1px solid #d0d7de; border-radius:8px; }
+  .row { display:flex; gap:8px; }
+  .row > div { flex:1; }
+  button { font-size:.9rem; padding:6px 10px; margin:6px 6px 0 0; border:1px solid var(--c); color:var(--c); background:#fff; border-radius:16px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; }
+  td, th { padding:8px 4px; border-bottom:1px solid #eaeef2; }
+  #out td:last-child { text-align:right; font-weight:600; }
+  #tbl th, #tbl td { text-align:right; font-size:.9rem; }
+  tr.big td { font-size:1.2rem; color:var(--c); }
+  .msg { margin-top:10px; font-weight:600; }
+  .sub { color:#59636e; font-size:.9rem; }
+  .link { display:block; background:#fff; border:1px solid var(--c); border-radius:12px; padding:12px 16px; color:var(--c); font-weight:600; text-decoration:none; }
+  footer { color:#59636e; font-size:.85rem; margin:32px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>2027 연봉 실수령액 계산기</h1>
+<p class="sub">2027년 1월부터 오르는 <b>국민연금 10%</b>(근로자 5%)와 장기요양보험료율 인상을 반영했습니다.</p>
+
+<section class="card" aria-label="실수령액 계산">
+  <label for="annual">연봉 (원, 퇴직금 제외)</label>
+  <input id="annual" type="number" inputmode="numeric" min="0" step="1000000" value="40000000">
+  <button type="button" data-a="30000000">3천만</button>
+  <button type="button" data-a="40000000">4천만</button>
+  <button type="button" data-a="50000000">5천만</button>
+  <button type="button" data-a="70000000">7천만</button>
+  <button type="button" data-a="100000000">1억</button>
+  <div class="row">
+    <div><label for="nontax">월 비과세 (식대 등)</label><input id="nontax" type="number" inputmode="numeric" min="0" step="10000" value="200000"></div>
+    <div><label for="family">부양가족 수 (본인 포함)</label><input id="family" type="number" inputmode="numeric" min="1" max="20" step="1" value="1"></div>
+  </div>
+  <label for="kids">8세 이상 20세 이하 자녀 수</label>
+  <input id="kids" type="number" inputmode="numeric" min="0" max="10" step="1" value="0">
+  <table id="out"></table>
+  <div id="msg" class="msg"></div>
+</section>
+
+<a class="link" href="https://kyoobaeklee.github.io/alba-calc/">알바·시급이라면 → 2027 주휴수당·시급·알바 월급 계산기</a>
+
+<article>
+<h2>2027년 연봉 실수령액표</h2>
+<p class="sub">본인 1명, 월 비과세 식대 20만 원, 자녀 없음 기준입니다. 실제 금액은 위 계산기에 직접 넣어 보세요.</p>
+<table id="tbl">
+<thead><tr><th>연봉</th><th>월 세전</th><th>공제 합계</th><th>월 실수령액</th></tr></thead>
+<tbody><tr><td>2,400만</td><td>2,000,000</td><td>196,520</td><td>1,803,480</td></tr>
+<tr><td>2,600만</td><td>2,166,666</td><td>216,770</td><td>1,949,896</td></tr>
+<tr><td>2,800만</td><td>2,333,333</td><td>239,250</td><td>2,094,083</td></tr>
+<tr><td>3,000만</td><td>2,500,000</td><td>261,940</td><td>2,238,060</td></tr>
+<tr><td>3,200만</td><td>2,666,666</td><td>284,210</td><td>2,382,456</td></tr>
+<tr><td>3,400만</td><td>2,833,333</td><td>309,630</td><td>2,523,703</td></tr>
+<tr><td>3,600만</td><td>3,000,000</td><td>342,330</td><td>2,657,670</td></tr>
+<tr><td>3,800만</td><td>3,166,666</td><td>374,010</td><td>2,792,656</td></tr>
+<tr><td>4,000만</td><td>3,333,333</td><td>406,210</td><td>2,927,123</td></tr>
+<tr><td>4,200만</td><td>3,500,000</td><td>442,850</td><td>3,057,150</td></tr>
+<tr><td>4,400만</td><td>3,666,666</td><td>480,990</td><td>3,185,676</td></tr>
+<tr><td>4,600만</td><td>3,833,333</td><td>519,170</td><td>3,314,163</td></tr>
+<tr><td>4,800만</td><td>4,000,000</td><td>565,970</td><td>3,434,030</td></tr>
+<tr><td>5,000만</td><td>4,166,666</td><td>606,090</td><td>3,560,576</td></tr>
+<tr><td>5,200만</td><td>4,333,333</td><td>646,250</td><td>3,687,083</td></tr>
+<tr><td>5,400만</td><td>4,500,000</td><td>689,370</td><td>3,810,630</td></tr>
+<tr><td>5,600만</td><td>4,666,666</td><td>729,470</td><td>3,937,196</td></tr>
+<tr><td>5,800만</td><td>4,833,333</td><td>773,430</td><td>4,059,903</td></tr>
+<tr><td>6,000만</td><td>5,000,000</td><td>817,900</td><td>4,182,100</td></tr>
+<tr><td>6,500만</td><td>5,416,666</td><td>921,200</td><td>4,495,466</td></tr>
+<tr><td>7,000만</td><td>5,833,333</td><td>1,027,650</td><td>4,805,683</td></tr>
+<tr><td>7,500만</td><td>6,250,000</td><td>1,171,140</td><td>5,078,860</td></tr>
+<tr><td>8,000만</td><td>6,666,666</td><td>1,317,520</td><td>5,349,146</td></tr>
+<tr><td>8,500만</td><td>7,083,333</td><td>1,449,310</td><td>5,634,023</td></tr>
+<tr><td>9,000만</td><td>7,500,000</td><td>1,574,910</td><td>5,925,090</td></tr>
+<tr><td>9,500만</td><td>7,916,666</td><td>1,695,500</td><td>6,221,166</td></tr>
+<tr><td>10,000만</td><td>8,333,333</td><td>1,821,110</td><td>6,512,223</td></tr>
+</tbody>
+</table>
+
+<h2>2027년에 무엇이 바뀌나요?</h2>
+<p>가장 큰 변화는 <b>국민연금 보험료율</b>입니다. 2025년 연금개혁으로 보험료율이 2026년 9.5%에서 2027년 10%로 오르고, 이후 매년 0.5%포인트씩 올라 2033년 13%가 됩니다. 회사와 근로자가 반씩 내므로 근로자 몫은 4.75%에서 5%가 됩니다. 월 소득 300만 원이면 국민연금이 한 달에 7,500원 더 빠집니다. 단, 보험료를 매기는 소득에는 상한(월 659만 원)과 하한(월 41만 원)이 있어서 월 659만 원을 넘게 벌어도 근로자 몫은 최대 329,500원입니다.</p>
+<p><b>건강보험료율</b>은 2027년에 7.19%로 동결되어 근로자 몫은 3.595% 그대로입니다. 대신 <b>장기요양보험료율</b>은 소득 대비 0.9448%에서 0.9994%로 올라, 건강보험료의 약 13.9%가 장기요양보험료로 더 붙습니다. 고용보험료 근로자 몫은 0.9%로 변동이 없습니다.</p>
+
+<h2>실수령액은 이렇게 계산합니다</h2>
+<p>먼저 연봉을 12로 나눠 월 세전 급여를 구하고, 식대처럼 세금이 붙지 않는 비과세 금액을 뺀 금액에 4대보험과 소득세를 매깁니다. 국민연금 = 비과세를 뺀 월 소득(천 원 미만 절사, 상·하한 적용) × 5%, 건강보험 = 월 소득 × 3.595%, 장기요양 = 건강보험료 × 0.9994 ÷ 7.19, 고용보험 = 월 소득 × 0.9%입니다. 근로소득세는 국세청 <b>근로소득 간이세액표</b>(소득세법 시행령 별표 2)에서 월 급여와 부양가족 수로 찾고, 8세 이상 20세 이하 자녀가 있으면 1명 20,830원, 2명 45,830원, 3명부터 1명당 33,330원을 더 뺍니다. 지방소득세는 소득세의 10%입니다. 각 금액은 10원 미만을 버립니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<p><b>Q. 부양가족 수는 어떻게 세나요?</b><br>본인과 배우자를 각각 1명으로 셉니다. 연 소득 100만 원 이하인 배우자, 20세 이하 자녀, 60세 이상 부모처럼 기본공제를 받을 수 있는 가족을 더하면 됩니다. 가족이 많을수록 매달 떼는 소득세가 줄어듭니다.</p>
+<p><b>Q. 연말정산을 하면 금액이 달라지나요?</b><br>매달 떼는 소득세는 간이세액표에 따른 임시 금액입니다. 다음 해 2월 연말정산에서 카드 사용액, 보험료, 의료비, 교육비 공제 등을 반영해 실제 세금을 확정하고, 더 낸 만큼 돌려받거나 덜 낸 만큼 더 냅니다.</p>
+<p><b>Q. 연봉에 퇴직금이 포함된 계약이면요?</b><br>퇴직금 포함 연봉이라면 연봉을 13으로 나눈 금액이 월 급여에 가깝습니다. 이 경우 연봉 칸에 (연봉 ÷ 13 × 12)를 넣으면 비슷하게 계산됩니다.</p>
+<p><b>Q. 2027년 7월에도 같은 금액인가요?</b><br>국민연금 상·하한액은 매년 7월에 바뀝니다. 이 계산기는 2026년 7월~2027년 6월 기준(41만~659만 원)을 쓰므로, 고소득자는 7월 이후 국민연금이 조금 달라질 수 있습니다.</p>
+</article>
+
+<footer>
+  기준: 국민연금 10%(2027), 건강보험 7.19%(2026.9.8 건강보험정책심의위원회), 장기요양 0.9994%(2026.10.30 장기요양위원회), 고용보험 근로자 0.9%, 근로소득 간이세액표(소득세법 시행령 별표 2, 2026.2.27 개정). 참고용 계산이며 실제 급여명세서는 회사의 비과세 항목, 보수월액 신고, 원천징수 비율(80·100·120%) 선택에 따라 다를 수 있습니다.
+</footer>
+</main>
+<img src="https://hits.sh/kyoobaeklee.github.io/salary-calc.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+<script src="taxtable.js"></script>
+<script src="salary.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+
+function render() {
+  var a = +$('annual').value, out = $('out'), msg = $('msg');
+  if (!(a > 0)) { out.innerHTML = ''; msg.textContent = '연봉을 입력하세요.'; return; }
+  var r = netPay(a, +$('nontax').value || 0, +$('family').value || 1, +$('kids').value || 0);
+  var rows = [
+    ['월 세전 급여', won(r.month)],
+    ['국민연금 (5%)', won(r.pension)],
+    ['건강보험 (3.595%)', won(r.health)],
+    ['장기요양보험', won(r.ltc)],
+    ['고용보험 (0.9%)', won(r.employ)],
+    ['근로소득세', won(r.income)],
+    ['지방소득세', won(r.local)],
+    ['공제 합계', won(r.total)],
+    ['월 실수령액', won(r.net), 'big']
+  ];
+  out.innerHTML = rows.map(function (x) { return '<tr' + (x[2] ? ' class="big"' : '') + '><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('');
+  msg.textContent = '연간 실수령액 약 ' + won(r.netYear) + ' (공제율 ' + (r.total / r.month * 100).toFixed(1) + '%)';
+}
+
+document.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { $('annual').value = b.dataset.a; render(); }; });
+['annual', 'nontax', 'family', 'kids'].forEach(function (id) { $(id).addEventListener('input', render); });
+render();
+</script>
+</body>
+</html>
